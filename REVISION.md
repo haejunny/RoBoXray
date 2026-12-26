@@ -2,6 +2,10 @@
 
 ## First update
 
+### v0.1.2
+
+- `record.py` records `gait_log.npz` from any Isaac Lab env.
+
 ### v0.1.1
 
 - Parts are solved as a solid wall over softer infill instead of solid plastic.

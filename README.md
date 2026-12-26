@@ -72,6 +72,18 @@ THIGH_T_L140:
   loaded: [{center: [0, -140], bolt_circle: 34, hole_r: 1.7, seat_r: 3.2}]
 ```
 
+To record the walk in Isaac Lab, copy `record.py` next to your play script and add three lines:
+
+```python
+from record import Recorder     # after AppLauncher
+
+rec = Recorder(env)             # after gym.make
+...                             # your play loop
+rec.save('gait_log.npz')
+```
+
+It records the first env. Turn off domain randomization so the masses match your URDF.
+
 <details>
 <summary><code>gait_log.npz</code> format</summary>
 
