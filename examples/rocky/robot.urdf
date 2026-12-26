@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<!-- Rocky V2. +X forward, +Y left, +Z up. base_link sits midway between the hips, at hip height. m, kg, rad.
+     Printed parts: PLA 1.24 g/cc, 2.4 mm solid walls, 40% infill.
+     Effort and velocity limits are partly assumed. Actuators are drawn as plain cylinders. -->
+<robot name="rocky_v2">
+  <material name="white"><color rgba="0.86 0.85 0.79 1"/></material>
+  <material name="black"><color rgba="0.09 0.09 0.1 1"/></material>
+  <material name="orange"><color rgba="0.93 0.42 0.07 1"/></material>
+  <material name="metal"><color rgba="0.42 0.41 0.38 1"/></material>
+  <material name="green"><color rgba="0.1 0.3 0.2 1"/></material>
+  <link name="base_link">
+    <inertial><origin xyz="-0.0271606 1.64939e-05 0.0476835" rpy="0 0 0"/><mass value="1.96968"/><inertia ixx="0.00960695" ixy="2.63304e-06" ixz="-0.00545426" iyy="0.0137425" iyz="1.84794e-06" izz="0.0127967"/></inertial>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/BASE_T.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/JETSON_BRIDGE.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/JETSON_LID.stl"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/T265_ENV.stl"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/JETSON_ORIN_NANO_ENV.stl"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/BATTERY_ENV.stl"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/MYAHRS_PLUS_ENV.stl"/></geometry><material name="green"/></visual>
+    <visual><origin xyz="-0.082 -0.05 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/ACT_LEG.stl"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.082 0.05 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/ACT_LEG.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 0 0.0745" rpy="0 0 0"/><geometry><box size="0.17 0.178 0.017"/></geometry></collision>
+    <collision><origin xyz="0.0289 0 0.1205" rpy="0 0 0"/><geometry><box size="0.0988 0.1172 0.075"/></geometry></collision>
+    <collision><origin xyz="-0.092 -0.05 0" rpy="0 1.570796 0"/><geometry><cylinder radius="0.0378" length="0.0760"/></geometry></collision>
+    <collision><origin xyz="-0.092 0.05 0" rpy="0 1.570796 0"/><geometry><cylinder radius="0.0378" length="0.0760"/></geometry></collision>
+  </link>
+  <link name="L_LINK1_HAA">
+    <inertial><origin xyz="-0.00416384 0.0195047 2.20701e-06" rpy="0 0 0"/><mass value="0.56038"/><inertia ixx="0.000443201" ixy="-2.71815e-05" ixz="-6.74821e-08" iyy="0.000505136" iyz="3.55708e-08" izz="0.000506613"/></inertial>
+    <visual><origin xyz="-0.082 0 0" rpy="1.5708 0 1.5708"/><geometry><mesh filename="../meshes/LINK1_T.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="0 0.023 0" rpy="1.5708 0 3.14159"/><geometry><mesh filename="../meshes/ACT_LEG.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 0.014 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0380" length="0.0760"/></geometry></collision>
+  </link>
+  <joint name="L_HAA" type="revolute">
+    <parent link="base_link"/><child link="L_LINK1_HAA"/>
+    <origin xyz="0 0.05 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.0873" upper="0.5236" effort="5.6" velocity="19.5"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="L_LINK2_HFE">
+    <inertial><origin xyz="1.10536e-06 0.0107198 -0.117762" rpy="0 0 0"/><mass value="0.65168"/><inertia ixx="0.00175364" ixy="-8.33492e-09" ixz="-1.52557e-07" iyy="0.00166434" iyz="-0.000329713" izz="0.000537474"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 3.14159"/><geometry><mesh filename="../meshes/THIGH_T_L140.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="0 0.007 -0.14" rpy="1.5708 0 3.14159"/><geometry><mesh filename="../meshes/ACT_LEG.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 0.011 -0.07" rpy="0 0 0"/><geometry><cylinder radius="0.0200" length="0.0700"/></geometry></collision>
+    <collision><origin xyz="0 -0.002 -0.14" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0380" length="0.0760"/></geometry></collision>
+  </link>
+  <joint name="L_HFE" type="revolute">
+    <parent link="L_LINK1_HAA"/><child link="L_LINK2_HFE"/>
+    <origin xyz="0 0.023 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.8326" upper="0.4712" effort="5.6" velocity="19.5"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="L_LINK3_KFE">
+    <inertial><origin xyz="-1.39238e-05 0.0189467 -0.11281" rpy="0 0 0"/><mass value="0.49308"/><inertia ixx="0.00124206" ixy="5.7637e-08" ixz="8.34776e-07" iyy="0.0012165" iyz="-0.00017036" izz="0.000237087"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 3.14159"/><geometry><mesh filename="../meshes/SHANK_T_L140.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="0 0.035 -0.14" rpy="0 0 3.14159"/><geometry><mesh filename="../meshes/ACT_ANKLE_L.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 0.011 -0.065" rpy="0 0 0"/><geometry><cylinder radius="0.0190" length="0.0800"/></geometry></collision>
+    <collision><origin xyz="0 0.012 -0.14" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0300" length="0.0460"/></geometry></collision>
+  </link>
+  <joint name="L_KFE" type="revolute">
+    <parent link="L_LINK2_HFE"/><child link="L_LINK3_KFE"/>
+    <origin xyz="0 0.007 -0.14" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.7453" upper="1.7453" effort="5.6" velocity="19.5"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="L_LINK4_FOOT">
+    <inertial><origin xyz="-0.00646001 0.00833938 -0.0285757" rpy="0 0 0"/><mass value="0.20436"/><inertia ixx="0.000209304" ixy="-1.05277e-05" ixz="-6.68856e-06" iyy="0.000378573" iyz="-4.24944e-05" izz="0.00049912"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 3.14159"/><geometry><mesh filename="../meshes/FOOT_T_L.stl"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="-0.0055 -0.00125 -0.038" rpy="0 0 0"/><geometry><box size="0.169 0.0955 0.008"/></geometry></collision>
+  </link>
+  <joint name="L_FFE" type="revolute">
+    <parent link="L_LINK3_KFE"/><child link="L_LINK4_FOOT"/>
+    <origin xyz="0 0.007 -0.14" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.8727" upper="0.7156" effort="7" velocity="20.9"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="R_LINK1_HAA">
+    <inertial><origin xyz="-0.00416412 -0.0195047 1.13387e-06" rpy="0 0 0"/><mass value="0.56038"/><inertia ixx="0.000443201" ixy="2.71719e-05" ixz="5.96866e-08" iyy="0.000505135" iyz="-5.36018e-08" izz="0.000506612"/></inertial>
+    <visual><origin xyz="-0.082 0 0" rpy="-1.5708 0 -1.5708"/><geometry><mesh filename="../meshes/LINK1_T.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="0 -0.023 0" rpy="1.5708 0 0"/><geometry><mesh filename="../meshes/ACT_LEG.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 -0.014 0" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0380" length="0.0760"/></geometry></collision>
+  </link>
+  <joint name="R_HAA" type="revolute">
+    <parent link="base_link"/><child link="R_LINK1_HAA"/>
+    <origin xyz="0 -0.05 0" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.5236" upper="0.0873" effort="5.6" velocity="19.5"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="R_LINK2_HFE">
+    <inertial><origin xyz="-1.10536e-06 -0.0107198 -0.117762" rpy="0 0 0"/><mass value="0.65168"/><inertia ixx="0.00175364" ixy="-8.33492e-09" ixz="1.52557e-07" iyy="0.00166434" iyz="0.000329713" izz="0.000537474"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><mesh filename="../meshes/THIGH_T_L140.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="0 -0.007 -0.14" rpy="1.5708 0 0"/><geometry><mesh filename="../meshes/ACT_LEG.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 -0.011 -0.07" rpy="0 0 0"/><geometry><cylinder radius="0.0200" length="0.0700"/></geometry></collision>
+    <collision><origin xyz="0 0.002 -0.14" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0380" length="0.0760"/></geometry></collision>
+  </link>
+  <joint name="R_HFE" type="revolute">
+    <parent link="R_LINK1_HAA"/><child link="R_LINK2_HFE"/>
+    <origin xyz="0 -0.023 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.8326" upper="0.4712" effort="5.6" velocity="19.5"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="R_LINK3_KFE">
+    <inertial><origin xyz="1.39238e-05 -0.0189467 -0.11281" rpy="0 0 0"/><mass value="0.49308"/><inertia ixx="0.00124206" ixy="5.7637e-08" ixz="-8.34776e-07" iyy="0.0012165" iyz="0.00017036" izz="0.000237087"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><mesh filename="../meshes/SHANK_T_L140.stl"/></geometry><material name="white"/></visual>
+    <visual><origin xyz="0 -0.035 -0.14" rpy="0 0 0"/><geometry><mesh filename="../meshes/ACT_ANKLE_R.stl"/></geometry><material name="metal"/></visual>
+    <collision><origin xyz="0 -0.011 -0.065" rpy="0 0 0"/><geometry><cylinder radius="0.0190" length="0.0800"/></geometry></collision>
+    <collision><origin xyz="0 -0.012 -0.14" rpy="1.570796 0 0"/><geometry><cylinder radius="0.0300" length="0.0460"/></geometry></collision>
+  </link>
+  <joint name="R_KFE" type="revolute">
+    <parent link="R_LINK2_HFE"/><child link="R_LINK3_KFE"/>
+    <origin xyz="0 -0.007 -0.14" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.7453" upper="1.7453" effort="5.6" velocity="19.5"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="R_LINK4_FOOT">
+    <inertial><origin xyz="-0.0063681 -0.00842202 -0.0285875" rpy="0 0 0"/><mass value="0.20417"/><inertia ixx="0.000209569" ixy="1.05401e-05" ixz="-6.83137e-06" iyy="0.000376996" iyz="4.27289e-05" izz="0.000497535"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><mesh filename="../meshes/FOOT_T_R.stl"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="-0.0055 0.00125 -0.038" rpy="0 0 0"/><geometry><box size="0.169 0.0955 0.008"/></geometry></collision>
+  </link>
+  <joint name="R_FFE" type="revolute">
+    <parent link="R_LINK3_KFE"/><child link="R_LINK4_FOOT"/>
+    <origin xyz="0 -0.007 -0.14" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.8727" upper="0.7156" effort="7" velocity="20.9"/><dynamics damping="0.0" friction="0.0"/>
+  </joint>
+  <link name="imu_link"/>
+  <joint name="imu_link_fixed" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="-0.0415 0 0.0776" rpy="0 0 0"/></joint>
+  <link name="t265_link"/>
+  <joint name="t265_link_fixed" type="fixed"><parent link="base_link"/><child link="t265_link"/><origin xyz="0.0975 0 0.077" rpy="0 0 0"/></joint>
+  <link name="L_sole"/>
+  <joint name="L_sole_fixed" type="fixed"><parent link="L_LINK4_FOOT"/><child link="L_sole"/><origin xyz="0 -0.0035 -0.042" rpy="0 0 0"/></joint>
+  <link name="R_sole"/>
+  <joint name="R_sole_fixed" type="fixed"><parent link="R_LINK4_FOOT"/><child link="R_sole"/><origin xyz="0 0.0035 -0.042" rpy="0 0 0"/></joint>
+</robot>

@@ -1,0 +1,5 @@
+-r requirements.txt
+scipy==1.18.1
+gmsh==5.0.0
+pypardiso==0.4.7
+pytest==9.1.1

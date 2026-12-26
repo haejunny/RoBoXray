@@ -1,0 +1,45 @@
+start: 2.0        # skip the drop at spawn [s]
+
+material:         # PLA, strength is a guess
+  E: 2600
+  nu: 0.35
+  strength: 30
+  wall: 2.4       # solid skin [mm]
+  infill: 0.4
+
+actuators: [ACT_LEG, ACT_ANKLE_L, ACT_ANKLE_R]   # the viewer can hide these
+
+# fixed: bolts to the parent actuator, loaded: bolts to the child actuator
+parts:
+  BASE_T:         # held at the payload holes, loaded by both hips
+    links: [base_link]
+    mesh: [1.5, 7]
+    fixed: {axis: y, hole_r: 1.7}
+    loaded:
+      - {child: L_LINK1_HAA, center: [50, 0], bolt_circle: 34, hole_r: 1.7, seat_r: 3.1}
+      - {child: R_LINK1_HAA, center: [-50, 0], bolt_circle: 34, hole_r: 1.7, seat_r: 3.1}
+  LINK1_T:
+    links: [L_LINK1_HAA, R_LINK1_HAA]
+    mesh: [1, 5]
+    fixed: {center: [0, 0], bolt_circle: 20, hole_r: 1.7, seat_r: 3.1}
+    loaded: [{axis: x, center: [0, 82], bolt_circle: 34, hole_r: 1.7, seat_r: 3.2}]
+  THIGH_T_L140:
+    links: [L_LINK2_HFE, R_LINK2_HFE]
+    mesh: [1, 5]
+    fixed: {center: [0, 0], bolt_circle: 20, hole_r: 1.7, seat_r: 3.1}
+    loaded: [{center: [0, -140], bolt_circle: 34, hole_r: 1.7, seat_r: 3.2}]
+  SHANK_T_L140:
+    links: [L_LINK3_KFE, R_LINK3_KFE]
+    mesh: [1, 5]
+    fixed: {center: [0, 0], bolt_circle: 20, hole_r: 1.7, seat_r: 3.1}
+    loaded: [{center: [0, -140], bolt_circle: 25, hole_r: 1.7, seat_r: 3.2}]
+  FOOT_T_L:
+    links: [L_LINK4_FOOT]
+    mesh: [1, 5]
+    fixed: {center: [0, 0], bolt_circle: 13.5, hole_r: 1.7, seat_r: 3.1}
+    loaded: [{axis: y, plane: -42, at: [0, -42, 0]}]
+  FOOT_T_R:
+    links: [R_LINK4_FOOT]
+    mesh: [1, 5]
+    fixed: {center: [0, 0], bolt_circle: 13.5, hole_r: 1.7, seat_r: 3.1}
+    loaded: [{axis: y, plane: -42, at: [0, -42, 0]}]
